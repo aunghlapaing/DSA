@@ -1,0 +1,41 @@
+#include <stdio.h>
+#include <string.h>
+
+void clear_stdin(void)
+{
+	int c = getchar();
+	
+	while( c != '\n' && c != EOF )
+	{
+		c = getchar();
+	}
+
+}
+
+void print_funct(char firstName[], int age)
+{
+	printf( "First Name: ", firistName );
+	printf( "Age: ", age );
+
+}
+
+int main()
+{
+	int age;
+	
+	// declare char array with size 50 * 1 = 50 bytes in total if ASCII
+	char firstName[50]; 
+	
+	printf( "Enter age: " );
+	scanf( "%d", &age ); // scanf uses only pointer reference
+	
+	// clean \n (blank space)
+	clear_stdin();
+
+	printf( "Enter First Name: " );
+	fgets( firstName, sizeof(firstName), stdin ); // leave it here because firstName is Char Array
+	
+	print_funct(firstName, age); // share array refer
+	
+	return  0;
+}
